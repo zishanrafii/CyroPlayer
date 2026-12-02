@@ -2,14 +2,14 @@ package com.rafi.cyroplayer.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Core palette ("Dark" theme) — warm, tactile, "tape deck" mood instead of the usual
-// cold blue media-app look. This remains the app's default.
-val Charcoal = Color(0xFF16151A)       // background
-val CharcoalElevated = Color(0xFF201F26) // cards / surfaces
-val Amber = Color(0xFFE8A33D)          // primary accent — play button, active states
-val AmberDim = Color(0xFF8A6326)       // secondary accent / borders
-val Cream = Color(0xFFEDE6D6)          // primary text on dark
-val CreamMuted = Color(0xFF9C978B)     // secondary text
+// Core palette ("Dark" theme) — deep ink surfaces with a vivid electric-cyan signature.
+// High-contrast controls remain legible without relying on oversized saturated surfaces.
+val Charcoal = Color(0xFF0D1118)       // background
+val CharcoalElevated = Color(0xFF171F2B) // cards / surfaces
+val Amber = Color(0xFF00D9FF)          // signature accent — play button, active states
+val AmberDim = Color(0xFF087F98)       // secondary accent / borders
+val Cream = Color(0xFFF1F6FA)          // primary text on dark
+val CreamMuted = Color(0xFF9AAAB8)     // secondary text
 val Rust = Color(0xFFB5533C)           // error / destructive
 val Teal = Color(0xFF3A6B69)           // subtle secondary accent (used sparingly, e.g. video tab)
 

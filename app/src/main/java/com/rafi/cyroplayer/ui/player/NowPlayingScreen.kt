@@ -1,7 +1,6 @@
 package com.rafi.cyroplayer.ui.player
 
 import android.app.Activity
-import android.content.pm.ActivityInfo
 import android.view.SurfaceView
 import android.view.ViewGroup
 import androidx.activity.compose.BackHandler
@@ -75,12 +74,8 @@ fun NowPlayingScreen(
     var activeSheet by remember { mutableStateOf(ActiveSheet.NONE) }
     var playerViewRef by remember { mutableStateOf<PlayerView?>(null) }
     var feedbackMessage by remember { mutableStateOf<String?>(null) }
-    var isFullscreen by remember { mutableStateOf(false) }
-    // Hoisted here (rather than owned inside VideoGestureLayer) so the lock button in the
-    // bottom transport row, the Auto Rotate action-strip item, and the gesture layer's own
-    // gating all agree on the same state instead of drifting out of sync.
+    var isFullscreen by remember(state.isVideo) { mutableStateOf(state.isVideo) }
     var locked by remember { mutableStateOf(false) }
-    var orientationLocked by remember { mutableStateOf(false) }
     var mirrorEnabled by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val view = LocalView.current
@@ -100,7 +95,8 @@ fun NowPlayingScreen(
     // the behavior of Xplayer-style video players.
     BackHandler(enabled = isFullscreen) { isFullscreen = false }
 
-    // Rotate to landscape and hide the system bars while fullscreen; restore both on exit.
+    // Keep immersive mode independent from orientation. Android's own rotation setting
+    // (portrait, landscape, or auto-rotate) remains authoritative for the whole playback session.
     LaunchedEffect(isFullscreen) {
         val window = activity?.window ?: return@LaunchedEffect
         val insetsController = WindowCompat.getInsetsController(window, view)
@@ -108,10 +104,8 @@ fun NowPlayingScreen(
             insetsController.systemBarsBehavior =
                 WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
             insetsController.hide(WindowInsetsCompat.Type.systemBars())
-            activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
         } else {
             insetsController.show(WindowInsetsCompat.Type.systemBars())
-            activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
         }
     }
     // Safety net: never leave the app stuck in landscape/immersive mode if this screen is
@@ -122,7 +116,6 @@ fun NowPlayingScreen(
             if (window != null) {
                 WindowCompat.getInsetsController(window, view).show(WindowInsetsCompat.Type.systemBars())
             }
-            activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
         }
     }
 
@@ -387,15 +380,6 @@ fun NowPlayingScreen(
             onPopupPlay = { enterPictureInPicture() },
             mirrorEnabled = mirrorEnabled,
             onToggleMirror = { mirrorEnabled = !mirrorEnabled },
-            autoRotateEnabled = !orientationLocked,
-            onToggleAutoRotate = {
-                orientationLocked = !orientationLocked
-                activity?.requestedOrientation = if (orientationLocked) {
-                    ActivityInfo.SCREEN_ORIENTATION_LOCKED
-                } else {
-                    ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
-                }
-            },
             onToggleMute = { viewModel.toggleMute() },
             backgroundPlayEnabled = customization.backgroundPlayEnabled,
             onToggleBackgroundPlay = {
@@ -474,8 +458,6 @@ private fun MoreOptionsSheet(
     onPopupPlay: () -> Unit,
     mirrorEnabled: Boolean,
     onToggleMirror: () -> Unit,
-    autoRotateEnabled: Boolean,
-    onToggleAutoRotate: () -> Unit,
     onToggleMute: () -> Unit,
     backgroundPlayEnabled: Boolean,
     onToggleBackgroundPlay: () -> Unit,
@@ -528,8 +510,7 @@ private fun MoreOptionsSheet(
                     )
                     MoreOptionRow(Icons.Filled.PictureInPictureAlt, "Pop-up player", onClick = { onPopupPlay(); onDismiss() })
                     MoreOptionRow(Icons.Filled.Flip, "Mirror", active = mirrorEnabled, onClick = onToggleMirror)
-                    MoreOptionRow(Icons.Filled.ScreenRotation, "Auto-rotate", active = autoRotateEnabled, onClick = onToggleAutoRotate)
-                    MoreOptionRow(Icons.Filled.Headset, "Background playback", active = backgroundPlayEnabled, onClick = onToggleBackgroundPlay)
+                        MoreOptionRow(Icons.Filled.Headset, "Background playback", active = backgroundPlayEnabled, onClick = onToggleBackgroundPlay)
                     MoreOptionRow(Icons.Filled.Audiotrack, "Audio track", onClick = { onOpenAudioTrack(); onDismiss() })
                     MoreOptionRow(Icons.Filled.Tune, "Video adjustments", onClick = { onOpenVideoEnhance(); onDismiss() })
                 } 
