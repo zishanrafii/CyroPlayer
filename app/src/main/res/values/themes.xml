@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        This is a thin launch/window theme only — all real theming (colors, typography)
+        happens in Compose via MediaPlayerTheme (ui/theme/Theme.kt). This XML theme just
+        needs to exist so the manifest's android:theme reference resolves, and controls
+        window-level chrome (status/nav bar) before Compose takes over.
+
+        NOTE: this file was missing from the Phase 4 upload — the manifest referenced
+        @style/Theme.MediaPlayer but no theme with that name existed anywhere in res/,
+        which would have failed the build. Added as part of Phase 5 since the icon-pack
+        and theme work touches this area anyway.
+    -->
+    <style name="Theme.MediaPlayer" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/ic_launcher_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Video surface uses a TextureView instead of the default SurfaceView. This is required because
+  VideoGestureLayer applies Compose graphicsLayer transforms (pinch-to-zoom scale, and the
+  Mirror action-strip toggle's scaleX = -1). SurfaceView renders to its own independent Surface
+  outside the normal View drawing pass, so Compose's graphicsLayer transforms silently do not
+  apply to it — the surface just goes black while playback keeps running underneath. TextureView
+  is a regular View and composites normally, so zoom/mirror actually show up on screen.
+-->
+<androidx.media3.ui.PlayerView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/player_view"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black"
+    app:surface_type="texture_view"
+    app:use_controller="false" />

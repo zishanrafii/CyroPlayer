@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#16151A</color>
+
+    <!-- Phase 5 — Icon Pack alternates. Reuse the same foreground mark; only the
+         adaptive-icon background changes, matching each named theme's mood. -->
+    <color name="ic_launcher_background_amoled">#000000</color>
+    <color name="ic_launcher_background_gold">#0B0B0C</color>
+    <color name="ic_launcher_background_neon">#0A0014</color>
+</resources>

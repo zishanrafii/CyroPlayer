@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Cyro Player</string>
+    <string name="widget_description">Play/Pause, Next, Previous — CyroPlayer home screen widget</string>
+</resources>
